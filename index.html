@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reflect | Personal Journal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#d62976">
+</head>
+
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1>Reflect</h1>
+                <button id="btn-new-entry" class="btn-primary">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 5v14M5 12h14" />
+                    </svg>
+                    New Entry
+                </button>
+            </div>
+            <div class="entries-list" id="entries-list">
+                <!-- Entries will be injected here -->
+            </div>
+        </aside>
+
+        <main class="editor-container">
+            <div class="editor-header">
+                <div class="date-display" id="date-display">Select or create an entry</div>
+                <div class="actions">
+                    <span id="save-status" class="save-status"></span>
+                    <button id="btn-save" class="btn-secondary">Save</button>
+                    <button id="btn-delete" class="btn-danger" style="display: none;">Delete</button>
+                </div>
+            </div>
+
+            <div class="editor-content">
+                <input type="text" id="entry-title" placeholder="Title your day..." autocomplete="off">
+                <textarea id="entry-body" placeholder="Write your thoughts here..."></textarea>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then(reg => console.log('Service Worker registered'))
+                    .catch(err => console.log('Service Worker registration failed: ', err));
+            });
+        }
+    </script>
+</body>
+
+</html>
